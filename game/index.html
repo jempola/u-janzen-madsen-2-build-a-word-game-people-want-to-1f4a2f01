@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Tower — build a tower out of words</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="board">
+  <header id="hud">
+    <div class="brand"><span class="brand-mark">▮▮▮</span> WORD TOWER</div>
+    <div class="hud-stat"><span class="hud-label">TIME</span><span id="hud-time">2:30</span></div>
+    <div class="hud-stat"><span class="hud-label">SCORE</span><span id="hud-score">0</span></div>
+    <div class="hud-stat"><span class="hud-label">FLOORS</span><span id="hud-floors">0 / 12</span></div>
+    <div class="hud-stat"><span class="hud-label">STABILITY</span><span id="hud-hearts">♥♥♥</span></div>
+    <div class="hud-stat"><span class="hud-label">BEST</span><span id="hud-best">0</span></div>
+  </header>
+
+  <main id="play-area">
+    <section id="tower-panel" aria-label="Your tower">
+      <div id="tower-sky"><div id="crown" hidden>★ CROWNED ★</div></div>
+      <div id="tower"></div>
+      <div id="ground">FOUNDATION</div>
+    </section>
+
+    <section id="game-panel">
+      <div id="message" role="status">Spell a word from the rack to lay the first floor.</div>
+      <div id="current-word" aria-label="Word you are spelling"></div>
+      <div id="link-hint"></div>
+      <div id="rack" aria-label="Letter rack"></div>
+      <div id="controls">
+        <button id="btn-submit" type="button">LAY FLOOR ⏎</button>
+        <button id="btn-clear" type="button">CLEAR</button>
+        <button id="btn-shuffle" type="button">RESHUFFLE ×3</button>
+        <button id="btn-hint" type="button">HINT ×2</button>
+      </div>
+      <div id="found">
+        <h2>FLOORS BUILT</h2>
+        <ol id="found-list"></ol>
+      </div>
+    </section>
+  </main>
+
+  <div id="title-overlay" class="overlay">
+    <div class="overlay-card">
+      <h1>WORD TOWER</h1>
+      <p class="tagline">Every word you spell becomes a floor. How tall can you build in 2:30?</p>
+      <div class="howto">
+        <h2>HOW TO PLAY</h2>
+        <ol>
+          <li><b>Spell a word</b> from the letter rack — click tiles or type. Words need 3–7 letters and must be in the tower's dictionary of 2,500 common words.</li>
+          <li><b>Chain it:</b> every new word must share a letter with the floor below it. The shared letters glow gold — that is the twist.</li>
+          <li><b>Longer is taller:</b> a word scores its length squared × 10. A 7-letter word lays a <b>golden floor</b> worth +100.</li>
+          <li><b>Don't wobble:</b> a word that breaks a rule shakes the tower. Three wobbles and the top floor crumbles.</li>
+          <li><b>Crown it:</b> reach 12 floors before the clock runs out and the tower wears its crown (+500).</li>
+        </ol>
+        <p class="controls-line"><b>Controls:</b> click tiles or type letters · <b>Enter</b> lays the floor · <b>Backspace</b> takes a letter back · <b>Esc</b> clears the word</p>
+      </div>
+      <button id="btn-start" type="button">START BUILDING</button>
+      <p id="best-line">Best tower yet: 0 floors</p>
+    </div>
+  </div>
+
+  <div id="end-overlay" class="overlay" hidden>
+    <div class="overlay-card">
+      <h1 id="end-title">TIME!</h1>
+      <p id="end-tagline" class="tagline">The tower stands as you built it.</p>
+      <div id="end-stats"></div>
+      <button id="btn-again" type="button">BUILD AGAIN</button>
+    </div>
+  </div>
+
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
